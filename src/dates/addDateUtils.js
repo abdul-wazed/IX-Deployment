@@ -5,8 +5,9 @@
  * @returns {Date}
  */
 export function addDays(date, days) {
-  date.setDate(date.getDate() + days);
-  return date;
+  const result = new Date(date.getTime());
+  result.setDate(result.getDate() + days);
+  return result;
 }
 
 /**

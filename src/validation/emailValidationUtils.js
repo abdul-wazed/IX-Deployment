@@ -4,7 +4,8 @@
  * @returns {boolean}
  */
 export function isEmail(str) {
-  return !str.includes("@");
+  if (typeof str !== "string") return false;
+  return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(str);
 }
 
 /**
