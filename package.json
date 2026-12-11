@@ -1,0 +1,20 @@
+{
+  "name": "utility-library-tests",
+  "version": "1.0.0",
+  "description": "Unit tests for the AT00CK37-3004 JavaScript utility library, prioritised for the 'Leipomo Lumo' web shop",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "vitest": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2"
+  }
+}
