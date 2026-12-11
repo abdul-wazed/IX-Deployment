@@ -1,7 +1,7 @@
 # Utility library unit tests: Leipomo Lumo web shop
 
-[![Unit tests and coverage](https://github.com/YOUR-USERNAME/YOUR-REPO/actions/workflows/test.yml/badge.svg)](https://github.com/YOUR-USERNAME/YOUR-REPO/actions/workflows/test.yml)
-[![Coverage Status](https://coveralls.io/repos/github/YOUR-USERNAME/YOUR-REPO/badge.svg?branch=main)](https://coveralls.io/github/YOUR-USERNAME/YOUR-REPO?branch=main)
+[![Unit tests and coverage](https://github.com/abdul-wazed/VIII-Deployment/actions/workflows/test.yml/badge.svg)](https://github.com/abdul-wazed/VIII-Deployment/actions/workflows/test.yml)
+[![Coverage Status](https://coveralls.io/repos/github/abdul-wazed/VIII-Deployment/badge.svg?branch=main)](https://coveralls.io/github/abdul-wazed/VIII-Deployment?branch=main)
 
 Unit tests for the [AT00CK37-3004 JavaScript utility library](https://github.com/petri-rantanen/AT00CK37-3004)
 (course assignment, LAB University of Applied Sciences).
@@ -62,4 +62,4 @@ npm run coverage   # tests + coverage report (coverage/index.html)
 
 Bugs in the 10 tested functions were **fixed** in the copy of the library in `src/` (commit
 "Fix defects found by unit tests", closes #1–#9). Defects noticed in untested functions were
-reported in #10 and **not fixed**.
+reported in #19 and **not fixed**.
