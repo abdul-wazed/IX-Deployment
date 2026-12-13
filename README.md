@@ -1,10 +1,12 @@
-# Utility library unit tests: Leipomo Lumo web shop
+# Leipomo Lumo web shop: unit tests and continuous deployment
 
-[![Unit tests and coverage](https://github.com/abdul-wazed/VIII-Deployment/actions/workflows/test.yml/badge.svg)](https://github.com/abdul-wazed/VIII-Deployment/actions/workflows/test.yml)
-[![Coverage Status](https://coveralls.io/repos/github/abdul-wazed/VIII-Deployment/badge.svg?branch=main)](https://coveralls.io/github/abdul-wazed/VIII-Deployment?branch=main)
+[![Unit tests and coverage](https://github.com/abdul-wazed/IX-Deployment/actions/workflows/test.yml/badge.svg)](https://github.com/abdul-wazed/IX-Deployment/actions/workflows/test.yml)
+[![Coverage Status](https://coveralls.io/repos/github/abdul-wazed/IX-Deployment/badge.svg?branch=main)](https://coveralls.io/github/abdul-wazed/IX-Deployment?branch=main)
 
 Unit tests for the [AT00CK37-3004 JavaScript utility library](https://github.com/petri-rantanen/AT00CK37-3004)
 (course assignment, LAB University of Applied Sciences).
+
+**Live demo:** https://abdul-wazed.github.io/IX-Deployment/web/
 
 ## Application
 
@@ -38,7 +40,9 @@ The full justification is in the test report.
 | `test/clamp.test.js` | `clamp` | `src/logic/rangeUtils.js` |
 | `test/addDays.test.js` | `addDays` | `src/dates/addDateUtils.js` |
 
-129 test cases in total. Against the original library, 56 of them fail and expose 9 defects. See the [issues](../../issues).
+In addition, `test/cart.test.js` tests the web shop logic in `web/cart.js` (16 tests).
+
+145 test cases in total. The 129 library tests were written first; against the original library, 56 of them fail and expose 9 defects. See the [issues](../../issues).
 
 ## Tools and configuration
 
@@ -50,12 +54,28 @@ The full justification is in the test report.
 * Tests run in time zone `Europe/Helsinki` (set in `vitest.config.js`), so the date tests give the same result locally and on the UTC runner.
 * Coverage is measured for the seven library files that contain the tested functions.
 
+## Web shop and deployment
+
+`web/` contains a small demo of the shop: product list with quantity limits, order total with
+shipping, earliest delivery date and a registration form check. `web/cart.js` holds the
+application logic (tested in `test/cart.test.js`), `web/app.js` connects it to the page.
+
+The workflow `.github/workflows/test.yml` runs three jobs:
+
+1. **test** – unit tests on Node.js 22 and 24, coverage to Coveralls (every push and pull request)
+2. **build** – `npm run build` copies `web/` and the library `src/` into `dist/` (only on `main`, only if the tests passed)
+3. **deploy** – publishes `dist/` to GitHub Pages with `actions/deploy-pages`
+
+If any test fails, nothing is deployed and the previous version stays online. The page footer
+shows the commit that is currently deployed.
+
 ## Running locally
 
 ```bash
 npm install
 npm test           # run the tests
 npm run coverage   # tests + coverage report (coverage/index.html)
+npm start          # build dist/ and serve the web shop at http://localhost:3000
 ```
 
 ## Handling of defects

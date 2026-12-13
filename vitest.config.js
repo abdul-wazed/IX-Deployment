@@ -10,8 +10,10 @@ export default defineConfig({
     reporters: ["verbose"],
     coverage: {
       provider: "v8",
-      // Coverage is measured for the files that contain the 10 tested functions.
+      // Coverage is measured for the files that contain the 10 tested functions
+      // and for the web shop's application logic.
       include: [
+        "web/cart.js",
         "src/validation/emailValidationUtils.js",
         "src/validation/passwordValidationUtils.js",
         "src/math/basicMathUtils.js",
