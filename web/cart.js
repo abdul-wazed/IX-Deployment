@@ -26,7 +26,7 @@ export const PRODUCTS = [
 ];
 
 /** Flat shipping fee in euros. Free pick-up is not modelled. */
-export const SHIPPING_FEE = 5.9;
+export const SHIPPING_FEE = 4.9;
 
 /** Days needed to bake and pack an order. */
 export const PREPARATION_DAYS = 2;
