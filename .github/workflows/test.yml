@@ -1,5 +1,7 @@
-name: Unit tests and coverage
+name: Test and deploy
 
+# Every push runs the tests. A push to main also deploys the web shop to
+# GitHub Pages, but only if all tests pass (the deploy job "needs" test).
 on:
   push:
     branches: ["**"]
@@ -41,3 +43,52 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           file: coverage/lcov.info
+
+  build:
+    name: Build web shop
+    needs: test
+    # Only changes that reach main are deployed (not other branches or PRs).
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24.x
+
+      - name: Build site into dist/
+        run: npm run build
+
+      - name: Upload site for GitHub Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+
+    # Minimal permissions needed to publish to GitHub Pages. No tokens or
+    # passwords are stored in the repository.
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}web/
+
+    # Never run two deployments at the same time; let a running one finish.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
