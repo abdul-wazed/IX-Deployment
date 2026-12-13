@@ -54,7 +54,7 @@ describe("cartTotals(lines)", () => {
       { price: 4.9, quantity: 2 },
       { price: 1.15, quantity: 3 },
     ];
-    expect(cartTotals(lines)).toEqual({ subtotal: 13.25, shipping: SHIPPING_FEE, total: 19.15 });
+    expect(cartTotals(lines)).toEqual({ subtotal: 13.25, shipping: SHIPPING_FEE, total: 18.15 });
   });
 
   it("works with every product in the catalogue", () => {

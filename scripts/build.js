@@ -2,10 +2,12 @@
 //   dist/web/  - the web shop (index.html, app.js, cart.js)
 //   dist/src/  - the utility library used by the web shop
 //   dist/index.html - redirects the site root to web/
-// The version shown in the page footer is the Git commit (GITHUB_SHA in CI).
+// The version shown in the page footer is vMAJOR.MINOR.RUN, where MAJOR.MINOR
+// come from package.json and RUN is the GitHub Actions run number.
 import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const version = (process.env.GITHUB_SHA || "local").slice(0, 7);
+const [major, minor] = JSON.parse(readFileSync("package.json", "utf8")).version.split(".");
+const version = `v${major}.${minor}.${process.env.GITHUB_RUN_NUMBER || 0}`;
 
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist");
